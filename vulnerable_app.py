@@ -51,3 +51,18 @@ def view_invoice(invoice_id: int, user: str = Depends(current_user)):
     if invoice_id not in INVOICES:
         raise HTTPException(status_code=404, detail="Invoice not found")
     return INVOICES[invoice_id]
+
+@app.put("/invoices/{invoice_id}")
+def edit_invoice(invoice_id: int, amount: int, user: str = Depends(current_user)):
+    if invoice_id not in INVOICES:
+        raise HTTPException(status_code=404, detail="Invoice not found")
+    INVOICES[invoice_id]["amount"] = amount
+    return INVOICES[invoice_id]
+
+
+@app.delete("/invoices/{invoice_id}")
+def delete_invoice(invoice_id: int, user: str = Depends(current_user)):
+    if invoice_id not in INVOICES:
+        raise HTTPException(status_code=404, detail="Invoice not found")
+    del INVOICES[invoice_id]
+    return {"message": f"Invoice {invoice_id} deleted"}
